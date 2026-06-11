@@ -1,0 +1,6 @@
+{
+  "name": "Gomera Brito Comercial",
+  "description": "Página corporativa moderna, profesional y optimizada para Gomera Brito Comercial. Expertos en venta de neumáticos nuevos y usados, lubricantes y balanceo de gomas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

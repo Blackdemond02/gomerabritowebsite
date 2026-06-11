@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Outfit", "Inter", var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-red: #C62828;
+  --color-brand-blue: #1E4FA8;
+  --color-brand-blue-hover: #163d82;
+  --color-brand-red-hover: #9c1f1f;
+}
+
+/* Custom CSS Scroll-margin for smooth navigation */
+html {
+  scroll-padding-top: 80px;
+}
+
+/* Custom shadow effects and subtle decorative backgrounds */
+.hero-pattern {
+  background-image: radial-gradient(#1e4fa8 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle page-load animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
