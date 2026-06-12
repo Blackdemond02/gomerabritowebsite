@@ -5,6 +5,7 @@
 
 import { Phone, Clock, Mail, ChevronRight, MessageSquare } from 'lucide-react';
 import { CONTACTO_GENERAL } from '../data';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function Footer() {
   const handleScrollTo = (id: string) => {
@@ -35,7 +36,7 @@ export default function Footer() {
           <div className="space-y-4" id="footer-col-brand">
             <div className="flex items-center" id="footer-brand-logo">
               <img
-                src="/src/assets/images/gomera_brito_comercial_logo_blanco.png"
+                src={assetUrl('assets/images/gomera_brito_comercial_logo_blanco.png')}
                 alt="Gomera Brito Comercial Logo"
                 className="h-16 md:h-20 w-auto object-contain"
               />

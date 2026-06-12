@@ -5,6 +5,7 @@
 
 import { MessageSquare, ArrowRight, Shield, Award, Clock } from 'lucide-react';
 import { CONTACTO_GENERAL } from '../data';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function Hero() {
   const handleScrollToGomas = () => {
@@ -29,7 +30,7 @@ export default function Hero() {
       {/* Background Image of High Quality Wheel/Tire Showroom with Dark Overlay */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/src/assets/images/hero_tire_showroom_1781038591622.png"
+          src={assetUrl('assets/images/hero_tire_showroom_1781038591622.png')}
           alt="Gomera Brito Comercial Showroom"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover object-center scale-105 animate-fade-in filter brightness-45 contrast-105"
@@ -52,11 +53,12 @@ export default function Hero() {
 
         {/* Brand Main Heading Title */}
         <div className="max-w-4xl mx-auto mb-6">
-          <h1 className="font-heading font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white tracking-tight leading-tight uppercase" id="hero-title">
-            Gomera Brito <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-red-500 to-white">
-              Comercial
-            </span>
+          <h1 className="flex justify-center" id="hero-title">
+            <img
+              src={assetUrl('assets/images/gomera_brito_comercial_logo_blanco.png')}
+              alt="Brito Polanco Comercial SRL"
+              className="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg xl:max-w-xl h-auto object-contain"
+            />
           </h1>
         </div>
 

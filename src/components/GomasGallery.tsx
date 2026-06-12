@@ -4,92 +4,80 @@
  */
 
 import React, { useState } from 'react';
-import { Play, Eye, Film, Image as ImageIcon, X, Sparkles, MessageSquare, Maximize2 } from 'lucide-react';
+import { Film, Image as ImageIcon, X, Sparkles, MessageSquare, Maximize2 } from 'lucide-react';
 import { CONTACTO_GENERAL } from '../data';
+import { assetUrl } from '../utils/assetUrl';
 
 interface MediaItem {
   id: string;
   type: 'foto' | 'video';
   title: string;
   description: string;
-  category: string;
-  thumbnail: string;
-  youtubeId?: string; // only if type is 'video'
+  thumbnail?: string;
+  videoSrc?: string;
 }
 
 export default function GomasGallery() {
   const [activeTab, setActiveTab] = useState<'todos' | 'fotos' | 'videos'>('todos');
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
-  const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
 
   // Gallery dataset of the business facilities, products, modern tools and activities
   const mediaItems: MediaItem[] = [
     {
       id: 'gallery-f1',
       type: 'foto',
-      title: 'Showroom de Neumáticos Premium',
-      description: 'Nuestra sala de exhibición climatizada de gomas nuevas de marcas líderes.',
-      category: 'Instalaciones',
-      thumbnail: '/src/assets/images/hero_tire_showroom_1781038591622.png'
+      title: 'Neumático Hyundai 225/45 R19',
+      description: 'Llanta bitono de 19 pulgadas con neumático M+S listo para montaje.',
+      thumbnail: assetUrl('assets/images/image1.jpeg')
     },
     {
       id: 'gallery-v1',
       type: 'video',
-      title: 'Proceso de Balanceo Computarizado',
-      description: 'Vea en acción nuestra maquinaria láser calibrando gomas con precisión absoluta.',
-      category: 'Servicios',
-      thumbnail: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=800&q=80',
-      youtubeId: 'oK1Kby_mO3E'
+      title: 'Recorrido por Nuestro Inventario',
+      description: 'Conozca en video la variedad de neumáticos y medidas disponibles en Gomera Brito.',
+      videoSrc: assetUrl('assets/videos/video1.mp4')
     },
     {
       id: 'gallery-f2',
       type: 'foto',
-      title: 'Área de Taller y Alineamiento',
-      description: 'Estación de servicio equipada con rampa hidráulica de última generación.',
-      category: 'Instalaciones',
-      thumbnail: '/src/assets/images/workshop_interior_1781038606928.png'
+      title: 'Rueda Toyota Grabber AT',
+      description: 'Neumático todo terreno General Tire Grabber AT montado en aro Toyota.',
+      thumbnail: assetUrl('assets/images/image2.jpeg')
     },
     {
       id: 'gallery-f3',
       type: 'foto',
-      title: 'Inspección de Gomas Usadas',
-      description: 'Control de calidad riguroso bajo presión para asegurar la integridad de la goma de repuesto.',
-      category: 'Calidad',
-      thumbnail: 'https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&w=800&q=80'
+      title: 'Neumático Duraturn 285/45R22',
+      description: 'Pila de neumáticos nuevos con aro de aleación plateado de 10 radios.',
+      thumbnail: assetUrl('assets/images/image3.jpeg')
     },
     {
       id: 'gallery-v2',
       type: 'video',
       title: 'Tour de Neumáticos y Medidas',
-      description: 'Descubra la variedad de marcas y compuestos que tenemos disponibles para entrega inmediata.',
-      category: 'Neumáticos',
-      thumbnail: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80',
-      youtubeId: '8U-D-n68zW8'
+      description: 'Descubra la variedad de marcas y compuestos disponibles para entrega inmediata.',
+      videoSrc: assetUrl('assets/videos/video2.mp4')
     },
     {
       id: 'gallery-f4',
       type: 'foto',
-      title: 'Disponibilidad de Medidas SUV y Camión',
-      description: 'Gran inventario en medidas robustas para todoterreno y vehículos de carga comercial.',
-      category: 'Inventario',
-      thumbnail: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80'
+      title: 'Neumáticos con Llanta Mozzo',
+      description: 'Pila de neumáticos con aro de aleación plateada lista para instalación.',
+      thumbnail: assetUrl('assets/images/image4.jpeg')
     },
     {
       id: 'gallery-v3',
       type: 'video',
-      title: 'Reparación por Vulcanizado',
-      description: 'Demostración de parches franceses y vulcanizado molecular en pinchaduras severas.',
-      category: 'Servicios',
-      thumbnail: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
-      youtubeId: 'dcooIAtY9p8'
+      title: 'Servicios en Gomera Brito',
+      description: 'Vea en acción nuestros procesos de trabajo y atención al cliente.',
+      videoSrc: assetUrl('assets/videos/video3.mp4')
     },
     {
       id: 'gallery-f5',
       type: 'foto',
-      title: 'Lubricantes y Filtros de Alta Gama',
-      description: 'Línea de lubricantes sintéticos importados para proteger la salud de su motor.',
-      category: 'Productos',
-      thumbnail: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=800&q=80'
+      title: 'Stock de Neumáticos en Almacén',
+      description: 'Amplio inventario organizado para entrega inmediata en múltiples medidas.',
+      thumbnail: assetUrl('assets/images/image5.jpeg')
     }
   ];
 
@@ -101,12 +89,8 @@ export default function GomasGallery() {
     return true;
   });
 
-  const handleMediaClick = (item: MediaItem) => {
-    if (item.type === 'foto') {
-      setLightboxImage(item.thumbnail);
-    } else if (item.type === 'video' && item.youtubeId) {
-      setActiveVideoId(item.youtubeId);
-    }
+  const handlePhotoClick = (thumbnail: string) => {
+    setLightboxImage(thumbnail);
   };
 
   const quoteUrl = `https://wa.me/${CONTACTO_GENERAL.phone}?text=${encodeURIComponent("Hola! Estaba viendo la galería de sus instalaciones y quiero cotizar neumáticos o un servicio.")}`;
@@ -153,34 +137,44 @@ export default function GomasGallery() {
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              onClick={() => handleMediaClick(item)}
-              className="group bg-white rounded-2xl overflow-hidden border border-slate-150 shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer relative aspect-video"
+              onClick={item.type === 'foto' && item.thumbnail ? () => handlePhotoClick(item.thumbnail!) : undefined}
+              className={`group bg-white rounded-2xl overflow-hidden border border-slate-150 shadow-md hover:shadow-xl transition-all duration-300 relative aspect-video ${item.type === 'foto' ? 'cursor-pointer' : ''}`}
               id={`media-card-${item.id}`}
             >
-              <img
-                src={item.thumbnail}
-                alt={item.title}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 filter brightness-95"
-              />
+              {item.type === 'video' && item.videoSrc ? (
+                <video
+                  src={item.videoSrc}
+                  title={item.title}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <img
+                  src={item.thumbnail}
+                  alt={item.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 filter brightness-95"
+                />
+              )}
 
               {/* Overlaid Pill indicator */}
-              <div className="absolute top-4 left-4 z-10 flex items-center gap-2 bg-slate-900/85 backdrop-blur-md px-2.5 py-1 rounded-md text-white border border-white/10 text-[10px] font-black uppercase tracking-wider">
+              <div className="absolute top-4 left-4 z-10 flex items-center gap-2 bg-slate-900/85 backdrop-blur-md px-2.5 py-1 rounded-md text-white border border-white/10 text-[10px] font-black uppercase tracking-wider pointer-events-none">
                 {item.type === 'foto' ? <ImageIcon className="w-3 h-3 text-brand-red" /> : <Film className="w-3 h-3 text-brand-red" />}
                 <span>{item.type === 'foto' ? 'Foto' : 'Video'}</span>
               </div>
-
-              {/* Category Badge on Top-Right */}
-              <div className="absolute top-4 right-4 z-10 bg-brand-blue/90 text-white px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-widest leading-none">
-                {item.category}
-              </div>
-
-              {/* Play Or maximize Icon Overlays */}
-              <div className="absolute inset-0 bg-brand-blue/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <div className="bg-brand-red text-white p-3.5 rounded-full shadow-lg shadow-brand-red/30 transform scale-90 group-hover:scale-100 transition-transform duration-300">
-                  {item.type === 'foto' ? <Maximize2 className="w-5 h-5" /> : <Play className="w-5 h-5 fill-white" />}
+              
+              {/* Maximize overlay — solo fotos */}
+              {item.type === 'foto' && (
+                <div className="absolute inset-0 bg-brand-blue/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+                  <div className="bg-brand-red text-white p-3.5 rounded-full shadow-lg shadow-brand-red/30 transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                    <Maximize2 className="w-5 h-5" />
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           ))}
         </div>
@@ -231,37 +225,6 @@ export default function GomasGallery() {
               referrerPolicy="no-referrer"
               className="w-full h-auto max-h-[80vh] object-contain block"
             />
-          </div>
-        </div>
-      )}
-
-      {/* POPUP PLAYER FOR INDIVIDUAL VIDEOS */}
-      {activeVideoId && (
-        <div
-          className="fixed inset-0 bg-black/95 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fade-in"
-          onClick={() => setActiveVideoId(null)}
-          id="video-player-modal"
-        >
-          <button
-            onClick={() => setActiveVideoId(null)}
-            className="absolute top-6 right-6 p-2 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors cursor-pointer"
-            aria-label="Cerrar video"
-          >
-            <X className="w-6 h-6" />
-          </button>
-
-          <div
-            className="relative w-full max-w-3xl aspect-video rounded-2xl overflow-hidden bg-black border border-white/10"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <iframe
-              src={`https://www.youtube.com/embed/${activeVideoId}?autoplay=1&rel=0`}
-              title="Gomera Brito Reproductor Multimedia"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="w-full h-full"
-            ></iframe>
           </div>
         </div>
       )}

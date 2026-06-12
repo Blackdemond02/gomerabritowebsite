@@ -6,6 +6,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, Phone, Clock, MessageSquare } from 'lucide-react';
 import { CONTACTO_GENERAL } from '../data';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -67,7 +68,7 @@ export default function Header() {
           {/* Logo Brand Brand */}
           <a href="#inicio" onClick={(e) => { e.preventDefault(); handleScrollTo('inicio'); }} className="flex items-center group cursor-pointer" id="brand-logo">
             <img 
-              src="/src/assets/images/gomera_brito_comercial_logo.png" 
+              src={assetUrl('assets/images/gomera_brito_comercial_logo.png')} 
               alt="Gomera Brito Comercial Logo" 
               className="h-14 md:h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
@@ -94,10 +95,10 @@ export default function Header() {
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-brand-red hover:bg-brand-red-hover text-white text-xs font-bold py-2.5 px-4 rounded-full shadow-md hover:shadow-lg hover:shadow-brand-red/10 transition-all duration-300 flex items-center gap-2 group cursor-pointer"
+              className="bg-brand-red hover:bg-brand-red-hover text-white text-[13px] font-black uppercase tracking-wider py-3.5 px-7 rounded-full shadow-lg hover:shadow-xl hover:shadow-brand-red/20 transition-all duration-300 flex items-center gap-2 group cursor-pointer"
               id="header-cta-whatsapp"
             >
-              <MessageSquare className="w-4 h-4 fill-white text-brand-red" />
+              <MessageSquare className="w-5 h-5 fill-white text-brand-red" />
               <span>WhatsApp</span>
             </a>
           </div>
